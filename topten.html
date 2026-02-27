@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 Richest People in the World</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #0c0c1e, #1a1a3e, #2d1b4e, #1e3a5f, #0f2027);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #48dbfb, #ff9ff3);
+            top: 50%;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #1dd1a1, #5f27cd);
+            bottom: -100px;
+            left: 30%;
+            animation-delay: 4s;
+        }
+
+        .orb-4 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #f368e0, #ff9f43);
+            top: 30%;
+            left: 10%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* Stars Effect */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ffd700, #ffed4a, #ffd700, #ff8c00);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Cards Grid */
+        .richest-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        /* Person Card */
+        .person-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .person-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ff8c00, #ff6b6b);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .person-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4),
+                        0 0 40px rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .person-card:hover::before {
+            opacity: 1;
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #1a1a2e;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .person-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-right: 25px;
+            flex-shrink: 0;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .person-info h2 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .person-info .company {
+            color: #ffd700;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .net-worth {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 140, 0, 0.2));
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .net-worth span {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ffd700, #ffed4a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .net-worth label {
+            display: block;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 5px;
+        }
+
+        .description {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .business-type {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border-left: 3px solid #ffd700;
+        }
+
+        .business-type .icon {
+            font-size: 1.5rem;
+        }
+
+        .business-type span {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .richest-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .person-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .orb {
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background"></div>
+    
+    <!-- Floating Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    
+    <!-- Stars Container -->
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <header>
+            <h1>🏆 Top 10 Richest People</h1>
+            <p class="subtitle">Discover the billionaires who dominate the global economy with their visionary leadership and innovative business strategies</p>
+        </header>
+
+        <div class="richest-list">
+            <!-- Person 1 -->
+            <div class="person-card">
+                <div class="rank-badge">1</div>
+                <div class="person-header">
+                    <div class="avatar">👨‍💼</div>
+                    <div class="person-info">
+                        <h2>Elon Musk</h2>
+                        <div class="company">Tesla, SpaceX</div>
+                    </div>
+                </div>
+                <div class="net-worth">
+                    <label>Net Worth</label>
+                    <span>$210+ Billion</span>
+                </div>
+                <p class="description">A visionary entrepreneur known for revolutionizing multiple industries. Musk founded SpaceX to make humanity a multi-planetary species and Tesla to accelerate the world's transition to sustainable energy. He also owns X (formerly Twitter) and Neuralink.</p>
+                <div class="business-type">
+                    <span class="icon">🚀</span>
+                    <span>Electric Vehicles, Space Exploration, AI Technology</span>
+                </div>
+            </div>
+
+            <!-- Person 2 -->
+            <div class="person-card">
+                <div class="rank-badge">2</div>
+                <div class="person-header">
+                    <div class="avatar">👨‍💻</div>
+                    <div class="person-info">
+                        <h2>Jeff Bezos</h2>
+                        <div class="company">Amazon, Blue Origin</div>
+                    </div>
+                </div>
+                <div class="net-worth">
+                    <label>Net Worth</label>
+                    <span>$180+ Billion</span>
+                </div>
+                <p class="description">The founder of Amazon, Bezos transformed e-commerce and cloud computing. Starting as an online bookseller, he built Amazon into the world's largest online retailer and cloud infrastructure provider. He also owns Blue Origin, his space exploration company.</p>
+                <div class="business-type">
+                    <span class="icon">🛒</span>
+                    <span>E-Commerce, Cloud Computing, Space Technology</span>
+                </div>
+            </div>
+
+            <!-- Person 3 -->
+            <div class="person-card">
+                <div class="rank-badge">3</div>
+                <div class="person-header">
+                    <div class="avatar">👨‍🔬</div>
+                    <div class="person-info">
+                        <h2>Bernard Arnault</h2>
+                        <div class="company">LVMH Group</div>
+                    </div>
+                </div>
+                <div class="net-worth">
+                    <label>Net Worth</label>
+                    <span>$170+ Billion</span>
+                </div>
+                <p class="description">The CEO and chairman of LVMH (Moët Hennessy Louis Vuitton), Arnault controls the world's largest luxury goods conglomerate. His empire includes brands like Louis Vuitton, Dior, Fendi, Givenchy, and Sephora, dominating the global luxury market.</p>
+                <div class="business-type">
+                    <span class="icon">💎</span>
+                    <span>Luxury Goods, Fashion, Cosmetics, Wines & Spirits</span>
+                </div>
+            </div>
+
+            <!-- Person 4 -->
+            <div class="person-card">
+                <div class="rank-badge">4</div>
+                <div class="person-header">
+                    <div class="avatar">👨‍💼</div>
+                    <div class="person-info">
+                        <h2>Mark Zuckerberg</h2>
+                        <div class="company">Meta Platforms</div>
+                    </div>
+                </div>
+                <div class="net-worth">
+                    <label>Net Worth</label>
+                    <span>$165+ Billion</span>
+                </div>
+                <p class="description">The co-founder of Facebook, Zuckerberg built the world's largest social media empire. Under Meta, he now leads the development of the metaverse and AI technologies. His platforms connect billions of people worldwide through Facebook, Instagram, WhatsApp, and Messenger.</p>
+                <div class="business-type">
+                    <span class="icon">📱</span>
+                    <span>Social Media, Virtual Reality, AI Technology</span>
+                </div>
+            </div>
+
+            <!-- Person 5 -->
+            <div class="person-card">
+                <div class="rank-badge">5</div>
+                <div class="person-header">
+                    <div class="avatar">👨‍💼</div>
+                    <div class="person-info">
+                        <h2>Bill Gates</h2>
+                        <div class="company">Microsoft, Gates Foundation</div>
+                    </div>
+                </div>
+                <div class="net-worth">
+                    <label>Net Worth</label>
+                    <span>$150+ Billion</span>
+                </div>
+                <p class="description">The co-founder of Microsoft, Gates revolutionized personal computing with Windows and Office software. After leaving Microsoft, he dedicates his time to the Bill & Melinda Gates Foundation, working to solve global health and climate challenges.</p>
+                <div class="business-type">
+                    <span class="icon">💻</span>
+                    <span>Software Technology, Philanthropy, Clean Energy</span>
+                </div>
+            </div>
+
+            <!-- Person 6 -->
+            <div class="person-card">
+                <div class="rank-badge">6</div>
+                <div class="person-header">
+                    <div class="avatar">👨‍💼</div>
+                    <div class="person-info">
+                        <h2>Larry Ellison</h2>
+                        <div class="company">Oracle Corporation</div>
+                    </div>
+                </div>
+                <div class="net-worth">
+                    <label>Net Worth</label>
+                    <span>$145+ Billion</span>
+                </div
